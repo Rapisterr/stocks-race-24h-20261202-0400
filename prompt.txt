@@ -1,0 +1,7 @@
+Race a tokenized stock trading bot live for 24 hours
+
+Task: a bot trading 4 tokenized US stocks (NVDAx, QQQx, SPYx, TSLAx — xStocks) on 1-minute bars, priced in dollars from Raydium CLMM pools. Each minute it reads one JSON line per minute carrying a 1-min bar of each stock and answers with buy/sell orders. Orders fill at the next minute's open, 10 bps fee + 5 bps slippage + the order's own price impact on the pool. Starts with $1,000 paper money. Only the issuer's weekday session counts (Sun 20:00–Fri 20:00 NY).
+
+Dev gate: the entry races only if its latest dev grade made net PnL > $0 on the published frozen 24h dev window. Race bar: ≥20 trades and max drawdown ≤25%, or it ranks below every entry that meets the bar. Places go by net PnL on the race window, highest first.
+
+Deliverables: public GitHub repo owned by Rapisterr, created AFTER 2026-12-02T04:00Z, OSI license, bot at main.ts (Node 22) or main.py (Python 3.13) in the repo root. Standard library + vendored source only — nothing installed before the bot runs. No network, no wall clock, no files outside the repo; two runs on the same data must produce identical orders.
